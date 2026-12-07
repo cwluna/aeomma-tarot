@@ -49,8 +49,19 @@ button { font-family: inherit; color: inherit; cursor: pointer; border: 0; backg
 .app {
   position: relative; z-index: 1;
   max-width: 480px; margin: 0 auto;
-  padding: 28px 18px 48px;
+  padding: 28px 18px 96px;
 }
+
+/* 사주나루로 돌아가기 (하단 고정) */
+.go-sajunaru {
+  position: fixed; z-index: 50; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  white-space: nowrap; text-decoration: none;
+  font-family: 'Jua', 'Gowun Dodum', sans-serif; font-size: 16px; color: #fff;
+  background: var(--pink-d); padding: 12px 22px; border-radius: 999px;
+  box-shadow: 0 4px 0 #f27396, 0 6px 16px rgba(255, 143, 171, .35);
+}
+.go-sajunaru:active { transform: translateX(-50%) translateY(2px); box-shadow: 0 2px 0 #f27396; }
 
 .screen { display: none; text-align: center; animation: fadeUp .5s ease; }
 .screen.active { display: block; }
