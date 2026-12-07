@@ -35,13 +35,6 @@
     return a;
   }
 
-  // 프로필 사진이 없으면 캐릭터로 대체
-  const img = $('#profile-img');
-  const fallback = $('#profile-fallback');
-  const useFallback = () => { img.hidden = true; fallback.removeAttribute('hidden'); };
-  img.addEventListener('error', useFallback);
-  if (img.complete && img.naturalWidth === 0) useFallback();
-
   /* ---------- 카드 고르기 ---------- */
   function startPick(mode, combo = false) {
     const m = MODES[mode];
