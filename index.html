@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>애엄마의 오늘 타로 🍼</title>
+  <meta name="description" content="애엄마 상담사가 전하는 오늘의 타로와 별님 조언 카드">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <div class="deco" aria-hidden="true">
+    <span>♡</span><span>☆</span><span>♡</span><span>✿</span><span>☆</span><span>♡</span><span>✿</span><span>☆</span>
+  </div>
+
+  <main class="app">
+    <!-- 1. 인트로 -->
+    <section id="screen-intro" class="screen active">
+      <div class="profile">
+        <img id="profile-img" src="img/me.png" alt="애엄마 상담사">
+        <svg id="profile-fallback" viewBox="0 0 120 120" aria-label="애엄마 캐릭터" role="img" hidden>
+          <circle cx="60" cy="60" r="58" fill="#ffe4ec"/>
+          <circle cx="60" cy="24" r="13" fill="#9c7656"/>
+          <path d="M22 120 Q24 84 60 82 Q96 84 98 120Z" fill="#ffb3c6"/>
+          <path d="M44 86 L60 104 L76 86" fill="#fff" stroke="#7a5560" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="60" cy="56" r="27" fill="#ffe3d3" stroke="#7a5560" stroke-width="2"/>
+          <path d="M33 56 Q32 28 60 27 Q88 28 87 56 Q78 40 60 42 Q42 40 33 56Z" fill="#9c7656" stroke="#7a5560" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="50" cy="59" r="2.6" fill="#7a5560"/><circle cx="70" cy="59" r="2.6" fill="#7a5560"/>
+          <ellipse cx="44" cy="66" rx="4.5" ry="2.6" fill="#ffadc0"/><ellipse cx="76" cy="66" rx="4.5" ry="2.6" fill="#ffadc0"/>
+          <path d="M55 67 Q60 72 65 67" fill="none" stroke="#7a5560" stroke-width="2" stroke-linecap="round"/>
+          <path d="M78 30 q6 -8 12 -2 q-6 2 -12 2Z" fill="#ff8fab"/>
+        </svg>
+        <span class="profile-badge">사주나루 · 애엄마</span>
+      </div>
+      <h1 class="title">애엄마의 오늘 카드 <span class="bottle">🍼</span></h1>
+      <p class="greeting">
+        안녕하세요, 애엄마예요 😊<br>
+        오늘 하루 마음이 어떠세요?<br>
+        엄마 마음으로 카드 한번 펼쳐볼게요.
+      </p>
+      <div class="menu">
+        <button class="btn btn-tarot" data-start="tarot">
+          <span class="btn-ic">🃏</span>
+          <span class="btn-tx"><b>타로 3장 뽑기</b><small>지금의 나 · 다가올 흐름 · 애엄마의 한마디<br>+ 원하시면 별님 조언 카드까지</small></span>
+        </button>
+        <button class="btn btn-astro" data-start="astro">
+          <span class="btn-ic">🌙</span>
+          <span class="btn-tx"><b>별님 조언 카드 뽑기</b><small>별자리·행성 카드 1장으로 받는 오늘의 조언</small></span>
+        </button>
+      </div>
+      <p class="notice">재미로 보는 참고용 카드예요. 소중한 결정은 내담자님 마음을 먼저 믿어주세요 💗</p>
+    </section>
+
+    <!-- 2. 카드 고르기 (타로·별님 공용) -->
+    <section id="screen-pick" class="screen">
+      <button class="back-link" id="pick-back">← 처음으로</button>
+      <h2 id="pick-title" class="sub-title">마음 가는 카드를 골라주세요</h2>
+      <p id="pick-count" class="pick-count">0 / 3</p>
+      <div class="slots" id="slots"></div>
+      <div class="strip-wrap">
+        <button class="strip-arrow left" data-scroll="-1" aria-label="왼쪽으로 넘기기">‹</button>
+        <div id="strip" class="strip" role="listbox" aria-label="카드 목록"></div>
+        <button class="strip-arrow right" data-scroll="1" aria-label="오른쪽으로 넘기기">›</button>
+      </div>
+      <p class="hint">👈 옆으로 밀어서 마음 가는 카드를 톡! 👉<br><small>다시 누르면 선택이 취소돼요</small></p>
+      <button id="btn-result" class="btn btn-main" hidden>결과 보러 가기 💕</button>
+    </section>
+
+    <!-- 3. 타로 결과 -->
+    <section id="screen-tarot" class="screen">
+      <h2 class="sub-title">애엄마가 읽어주는 오늘의 타로</h2>
+      <div id="tarot-results" class="results"></div>
+      <div id="advice-offer" class="advice-offer" hidden>
+        <p>타로 이야기, 잘 들으셨어요? 😊<br>오늘을 위한 <b>별님 조언 카드</b>도 한 장 뽑아볼까요?</p>
+        <button id="btn-add-advice" class="btn btn-main astro">🌙 조언 카드 1장 더 뽑기</button>
+      </div>
+      <div id="tarot-advice" class="tarot-advice" hidden>
+        <h3 class="advice-title">🌙 ④ 별님 조언 카드</h3>
+        <div id="tarot-advice-body" class="astro-result"></div>
+      </div>
+      <div class="closing" id="tarot-closing"></div>
+      <button class="back-link center" data-home>처음으로</button>
+    </section>
+
+    <!-- 4. 별님 조언 결과 -->
+    <section id="screen-astro" class="screen">
+      <h2 class="sub-title">별님이 전해주는 오늘의 조언</h2>
+      <div id="astro-result" class="astro-result"></div>
+      <div class="closing" id="astro-closing"></div>
+      <button class="back-link center" data-home>처음으로</button>
+    </section>
+  </main>
+
+  <script src="tarot-data.js?v=4"></script>
+  <script src="astro-data.js?v=4"></script>
+  <script src="script.js?v=4"></script>
+</body>
+</html>

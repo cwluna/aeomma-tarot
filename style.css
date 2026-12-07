@@ -1,0 +1,297 @@
+:root {
+  --cream: #fff8f2;
+  --pink: #ffd6e0;
+  --pink-d: #ff8fab;
+  --mint: #c8f0e0;
+  --lav: #e6dcff;
+  --yellow: #fff1b8;
+  --text: #6b4a52;
+  --text-soft: #9a7a82;
+  --card-w: 84px;
+  --card-h: 126px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  min-height: 100vh;
+  font-family: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  color: var(--text);
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(circle, rgba(255, 175, 200, .28) 2px, transparent 2.5px),
+    radial-gradient(circle, rgba(170, 225, 205, .28) 2px, transparent 2.5px);
+  background-size: 34px 34px;
+  background-position: 0 0, 17px 17px;
+  overflow-x: hidden;
+}
+
+button { font-family: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+/* 떠다니는 장식 */
+.deco { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.deco span {
+  position: absolute; font-size: 20px; color: var(--pink-d); opacity: .35;
+  animation: floaty 7s ease-in-out infinite;
+}
+.deco span:nth-child(1) { left: 6%; top: 8%; }
+.deco span:nth-child(2) { left: 88%; top: 12%; color: #f2c14e; animation-delay: -1s; }
+.deco span:nth-child(3) { left: 92%; top: 46%; animation-delay: -2s; }
+.deco span:nth-child(4) { left: 4%; top: 40%; color: #7fcfb0; animation-delay: -3s; }
+.deco span:nth-child(5) { left: 10%; top: 78%; color: #f2c14e; animation-delay: -4s; }
+.deco span:nth-child(6) { left: 84%; top: 82%; animation-delay: -5s; }
+.deco span:nth-child(7) { left: 50%; top: 3%; color: #b49be8; animation-delay: -2.5s; }
+.deco span:nth-child(8) { left: 46%; top: 94%; color: #b49be8; animation-delay: -6s; }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-12px) rotate(10deg); } }
+
+.app {
+  position: relative; z-index: 1;
+  max-width: 480px; margin: 0 auto;
+  padding: 28px 18px 48px;
+}
+
+.screen { display: none; text-align: center; animation: fadeUp .5s ease; }
+.screen.active { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 인트로 ---------- */
+.profile { position: relative; width: 150px; margin: 6px auto 18px; animation: bob 4s ease-in-out infinite; }
+.profile img, .profile svg {
+  display: block; width: 150px; height: 150px; border-radius: 50%; object-fit: cover;
+  border: 5px solid #fff; box-shadow: 0 0 0 3px var(--pink), 0 10px 24px rgba(255, 143, 171, .3);
+  background: #ffe4ec;
+}
+.profile [hidden] { display: none; }
+.profile-badge {
+  position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%);
+  white-space: nowrap; font-family: 'Jua', sans-serif; font-size: 13px;
+  background: #fff; color: var(--pink-d); padding: 4px 12px; border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(255, 143, 171, .25); border: 2px solid var(--pink);
+}
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+.title { font-family: 'Jua', sans-serif; font-weight: 400; font-size: 30px; margin-top: 18px; color: var(--text); letter-spacing: -.5px; }
+.title .bottle { display: inline-block; animation: wiggle 2.4s ease-in-out infinite; }
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+.greeting { margin: 12px 0 22px; line-height: 1.8; font-size: 16px; }
+
+.menu { display: grid; gap: 12px; }
+.btn {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 14px 16px; border-radius: 22px; text-align: left;
+  background: #fff; border: 2.5px solid var(--pink);
+  box-shadow: 0 5px 0 var(--pink);
+  transition: transform .12s, box-shadow .12s;
+}
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--pink); }
+.btn-astro { border-color: var(--lav); box-shadow: 0 5px 0 var(--lav); }
+.btn-astro:active { box-shadow: 0 1px 0 var(--lav); }
+.btn-ic { font-size: 30px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: var(--pink); flex: none; }
+.btn-astro .btn-ic { background: var(--lav); }
+.btn-tx b { display: block; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 19px; }
+.btn-tx small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--text-soft); }
+
+.btn-main {
+  justify-content: center; margin: 18px auto 0; max-width: 280px;
+  font-family: 'Jua', sans-serif; font-size: 19px; background: var(--pink-d); color: #fff;
+  border-color: #fff; box-shadow: 0 5px 0 #e9708f; animation: pop .35s ease;
+}
+.btn-main:active { box-shadow: 0 1px 0 #e9708f; }
+.btn-main.astro { background: #a993e6; box-shadow: 0 5px 0 #8a74cc; }
+.btn-main.astro:active { box-shadow: 0 1px 0 #8a74cc; }
+.btn-main[hidden] { display: none; }
+@keyframes pop { from { transform: scale(.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.notice { margin-top: 22px; font-size: 12.5px; color: var(--text-soft); line-height: 1.6; }
+
+/* ---------- 카드 고르기 ---------- */
+.back-link { display: inline-block; font-size: 14px; color: var(--text-soft); padding: 6px 4px; }
+#screen-pick .back-link { display: block; text-align: left; }
+.back-link.center { margin-top: 26px; text-decoration: underline; text-underline-offset: 3px; }
+.sub-title { font-family: 'Jua', sans-serif; font-weight: 400; font-size: 23px; margin: 6px 0 4px; line-height: 1.4; }
+.pick-count {
+  display: inline-block; font-family: 'Jua', sans-serif; font-size: 16px; color: var(--pink-d);
+  background: #fff; padding: 3px 14px; border-radius: 999px; border: 2px solid var(--pink);
+}
+
+.slots { display: flex; justify-content: center; gap: 10px; margin: 16px 0 6px; min-height: 62px; }
+.slot {
+  width: 42px; height: 62px; border-radius: 8px; border: 2px dashed #f3b8c8;
+  display: grid; place-items: center; font-family: 'Jua', sans-serif; color: #f3b8c8; font-size: 15px;
+  background: rgba(255, 255, 255, .6); transition: all .25s;
+}
+.slot.filled { border-style: solid; border-color: #fff; color: #fff; box-shadow: 0 3px 8px rgba(122, 85, 96, .2); transform: scale(1.05); }
+.deck-tarot .slot.filled, .slot.filled.tarot { background: var(--pink-d); }
+.slot.filled.astro { background: #a993e6; }
+
+.strip-wrap { position: relative; margin: 0 -18px; }
+.strip {
+  display: flex; align-items: flex-end;
+  overflow-x: auto; overflow-y: visible;
+  padding: 34px calc(50% - var(--card-w) / 2) 22px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  cursor: grab; user-select: none; -webkit-user-select: none;
+  touch-action: pan-x;
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.strip::-webkit-scrollbar { display: none; }
+.strip.dragging { cursor: grabbing; scroll-snap-type: none; }
+
+.pick-card {
+  position: relative; flex: none;
+  width: var(--card-w); height: var(--card-h);
+  margin-left: calc(var(--card-w) * -0.4);
+  border-radius: 10px; scroll-snap-align: center;
+  border: 3px solid #fff; box-shadow: -3px 3px 8px rgba(122, 85, 96, .18);
+  transition: transform .25s cubic-bezier(.3, 1.5, .6, 1), box-shadow .25s, filter .25s;
+}
+.pick-card:first-child { margin-left: 0; }
+.pick-card:hover { transform: translateY(-8px); }
+.pick-card.selected { transform: translateY(-26px) rotate(-3deg); box-shadow: 0 10px 16px rgba(255, 143, 171, .45); z-index: 2; }
+.pick-card.selected::after {
+  content: attr(data-n); position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  font-family: 'Jua', sans-serif; font-size: 15px; color: #fff; background: var(--pink-d);
+  border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, .15);
+}
+.deck-astro .pick-card.selected::after { background: #a993e6; }
+.strip.full .pick-card:not(.selected) { filter: saturate(.5) brightness(1.04); opacity: .7; }
+.strip.full .pick-card:not(.selected):hover { transform: none; }
+.pick-card.shake { animation: shake .35s; }
+@keyframes shake { 0%, 100% { translate: 0; } 25% { translate: -4px; } 75% { translate: 4px; } }
+
+/* 카드 뒷면 — 타로: 연핑크 물방울 / 별님: 연보라 밤하늘 */
+.back-tarot {
+  background-color: #ffc8d6;
+  background-image:
+    radial-gradient(circle at 50% 50%, #fff 0 13px, transparent 14px),
+    radial-gradient(circle, rgba(255, 255, 255, .75) 2.2px, transparent 2.8px);
+  background-size: 100% 100%, 12px 12px;
+  background-position: center, 0 0;
+}
+.back-tarot::before {
+  content: '♥'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%);
+  font-size: 16px; color: var(--pink-d);
+}
+.back-astro {
+  background-color: #b9a8ec;
+  background-image:
+    radial-gradient(circle at 50% 50%, #fff6c8 0 13px, transparent 14px),
+    radial-gradient(circle at 20% 22%, #fff 1.2px, transparent 1.8px),
+    radial-gradient(circle at 75% 35%, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 30% 78%, #fff 1.3px, transparent 1.9px),
+    radial-gradient(circle at 80% 80%, #fff 1px, transparent 1.6px),
+    linear-gradient(160deg, #c9b8f5, #9d8fe0);
+}
+.back-astro::before {
+  content: '☾'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%);
+  font-size: 17px; color: #a993e6;
+}
+.back-tarot, .back-astro { box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .55); }
+
+.strip-arrow {
+  position: absolute; top: 50%; z-index: 3; transform: translateY(-30%);
+  width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 2px solid var(--pink);
+  font-size: 22px; line-height: 1; color: var(--pink-d); box-shadow: 0 3px 8px rgba(122, 85, 96, .15);
+}
+.strip-arrow.left { left: 8px; }
+.strip-arrow.right { right: 8px; }
+@media (hover: none) { .strip-arrow { display: none; } }
+
+.hint { margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--text-soft); }
+.hint small { font-size: 12px; }
+
+/* ---------- 결과 ---------- */
+.results { display: grid; gap: 16px; margin-top: 16px; }
+.result-card {
+  display: flex; gap: 14px; align-items: flex-start; text-align: left;
+  background: #fff; border-radius: 22px; padding: 14px;
+  border: 2.5px solid var(--pink); box-shadow: 0 6px 0 var(--pink);
+}
+.result-card:nth-child(2) { border-color: var(--mint); box-shadow: 0 6px 0 var(--mint); }
+.result-card:nth-child(3) { border-color: var(--lav); box-shadow: 0 6px 0 var(--lav); }
+
+.flip { flex: none; width: 104px; height: 156px; perspective: 700px; }
+.flip.big { width: 180px; height: 270px; margin: 0 auto; }
+.flip-inner {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
+  transition: transform .8s cubic-bezier(.4, .2, .2, 1);
+}
+.flip.flipped .flip-inner { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; border-radius: 12px; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border: 3px solid #fff; box-shadow: 0 4px 10px rgba(122, 85, 96, .2);
+}
+.face.front { transform: rotateY(180deg); background: #fff; }
+.face.front svg { display: block; width: 100%; height: 100%; }
+.flip.big .face { border-radius: 16px; }
+.flip.big .back-tarot::before, .flip.big .back-astro::before { font-size: 30px; }
+.flip.big .back-astro { background-size: auto; }
+
+.rc-text { flex: 1; min-width: 0; opacity: 0; transform: translateY(6px); transition: opacity .5s .3s, transform .5s .3s; }
+.revealed .rc-text { opacity: 1; transform: none; }
+.badge {
+  display: inline-block; font-family: 'Jua', sans-serif; font-size: 13px;
+  padding: 3px 10px; border-radius: 999px; background: var(--pink); color: var(--text);
+}
+.result-card:nth-child(2) .badge { background: var(--mint); }
+.result-card:nth-child(3) .badge { background: var(--lav); }
+.rc-text h3 { font-family: 'Jua', sans-serif; font-weight: 400; font-size: 20px; margin: 6px 0 4px; }
+.rc-text .lead { font-size: 13.5px; color: var(--text-soft); margin-bottom: 6px; line-height: 1.55; }
+.rc-text .reading { font-size: 14.5px; line-height: 1.75; word-break: keep-all; }
+.waiting { font-size: 13px; color: #c9a9b2; margin-top: 8px; }
+
+.astro-result { margin-top: 16px; }
+.astro-info { margin-top: 18px; opacity: 0; transform: translateY(8px); transition: opacity .6s .4s, transform .6s .4s; }
+.astro-result.revealed .astro-info { opacity: 1; transform: none; }
+.astro-name { font-family: 'Jua', sans-serif; font-weight: 400; font-size: 26px; }
+.astro-name .gl { font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Apple Symbols', serif; color: #a993e6; }
+.chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
+.chip { font-size: 13.5px; padding: 4px 12px; border-radius: 999px; background: var(--lav); }
+.chip::before { content: '# '; color: #a993e6; }
+.box {
+  text-align: left; background: #fff; border-radius: 20px; padding: 16px 16px 14px;
+  border: 2.5px solid var(--lav); box-shadow: 0 6px 0 var(--lav); margin-top: 14px;
+}
+.box h3 { font-family: 'Jua', sans-serif; font-weight: 400; font-size: 17px; margin-bottom: 6px; }
+.box p { font-size: 15px; line-height: 1.8; word-break: keep-all; }
+.box.action { border-color: var(--yellow); box-shadow: 0 6px 0 #ffe48a; background: #fffdf3; }
+
+.advice-offer {
+  margin-top: 26px; padding: 18px 16px 20px; border-radius: 22px;
+  background: linear-gradient(160deg, #f3edff, #fff6fb);
+  border: 2.5px solid var(--lav); box-shadow: 0 6px 0 var(--lav);
+  line-height: 1.7; font-size: 15px; animation: pop .4s ease;
+}
+.advice-offer[hidden], .tarot-advice[hidden] { display: none; }
+.advice-offer b { color: #8a74cc; font-weight: 400; font-family: 'Jua', sans-serif; }
+.advice-offer .btn-main { margin-top: 12px; }
+.tarot-advice { margin-top: 28px; scroll-margin-top: 16px; }
+.advice-title {
+  display: inline-block; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 17px;
+  padding: 5px 14px; border-radius: 999px; background: var(--lav); margin-bottom: 14px;
+}
+
+.closing {
+  margin-top: 26px; padding: 18px 16px; border-radius: 22px;
+  background: linear-gradient(135deg, #fff0f4, #fff9e8);
+  border: 2px dashed var(--pink-d); line-height: 1.8; font-size: 15px; word-break: keep-all;
+  opacity: 0; transition: opacity .6s;
+}
+.closing.show { opacity: 1; }
+.closing .sign { display: block; margin-top: 6px; font-family: 'Jua', sans-serif; color: var(--pink-d); text-align: right; }
+
+@media (max-width: 360px) {
+  .title { font-size: 26px; }
+  .flip { width: 92px; height: 138px; }
+  .result-card { gap: 10px; padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
