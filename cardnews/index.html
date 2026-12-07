@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>애엄마 상세페이지 카드뉴스</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #fff8f2; --pink: #ffd6e0; --pink-d: #ff8fab; --mint: #c8f0e0;
+  --lav: #e6dcff; --yellow: #fff1b8; --text: #6b4a52; --text-soft: #9a7a82;
+  --line: #7a5560;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #e9e2dc; font-family: 'Gowun Dodum', 'Malgun Gothic', sans-serif; }
+.card, .card * { font-synthesis: none; }
+body { color: var(--text); padding: 0; }
+.jua { font-family: 'Jua', sans-serif; font-weight: 400; }
+
+.card {
+  position: relative; width: 860px; min-height: 1100px; margin: 0 0 40px; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(circle, rgba(255,175,200,.30) 3px, transparent 3.6px),
+    radial-gradient(circle, rgba(170,225,205,.30) 3px, transparent 3.6px);
+  background-size: 52px 52px; background-position: 0 0, 26px 26px;
+  padding: 96px 80px 84px; text-align: center; word-break: keep-all;
+}
+.card > * { width: 100%; }
+.card > .badge, .card > .cta, .card > .page-no { width: auto; }
+.card::after { /* 안쪽 테두리 */
+  content: ""; position: absolute; inset: 26px; border: 3px dashed rgba(255,143,171,.45); border-radius: 36px; pointer-events: none;
+}
+.deco span { position: absolute; font-size: 34px; opacity: .45; color: var(--pink-d); }
+.deco .y { color: #f2c14e; } .deco .m { color: #7fcfb0; } .deco .l { color: #b49be8; }
+
+.page-no { position: absolute; top: 52px; right: 62px; font-family: 'Jua', 'Malgun Gothic', sans-serif; font-size: 22px; color: var(--pink-d); letter-spacing: 2px; }
+.badge { display: inline-block; background: var(--pink-d); color: #fff; font-family: 'Jua', 'Malgun Gothic', sans-serif; font-size: 26px; padding: 10px 26px; border-radius: 999px; box-shadow: 0 6px 0 #f27396; }
+.kicker { font-family: 'Jua', 'Malgun Gothic', sans-serif; font-size: 30px; color: var(--pink-d); margin-bottom: 14px; }
+h2 { font-family: 'Jua', 'Malgun Gothic', sans-serif; font-weight: 400; font-size: 60px; line-height: 1.3; color: var(--text); }
+h2 em { font-style: normal; color: var(--pink-d); background: linear-gradient(transparent 62%, var(--yellow) 62%); padding: 0 6px; }
+.lead { font-size: 30px; line-height: 1.75; color: var(--text-soft); margin-top: 26px; }
+
+.char { width: 300px; margin: 0 auto; }
+.char.sm { width: 150px; flex: none; margin: 0; }
+.char svg { width: 100%; height: auto; display: block; }
+
+.box { background: #fff; border: 3px solid var(--pink); border-radius: 32px; box-shadow: 0 10px 0 var(--pink); }
+.tags { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.tag { font-family: 'Jua', 'Malgun Gothic', sans-serif; font-size: 32px; padding: 12px 30px; border-radius: 999px; background: #fff; border: 3px solid var(--pink-d); color: var(--pink-d); }
+.tag.m { border-color: #7fcfb0; color: #4fae8a; } .tag.l { border-color: #b49be8; color: #8f74d6; }
+
+/* 1. 표지 */
+.c1 .badge { margin-bottom: 40px; }
+.c1 h2 { font-size: 72px; margin-top: 50px; }
+.c1 .tags { margin-top: 44px; }
+.c1 .foot { margin-top: 40px; font-size: 28px; color: var(--text-soft); }
+.c1 .foot b { font-family: 'Jua', 'Malgun Gothic', sans-serif; font-weight: 400; color: var(--pink-d); font-size: 34px; }
+
+/* 2. 고민 말풍선 */
+.bubbles { margin: 52px auto 0; display: flex; flex-direction: column; gap: 26px; width: 660px !important; }
+.bubble { position: relative; font-family: 'Jua', 'Malgun Gothic', sans-serif; font-size: 38px; padding: 24px 36px; border-radius: 40px; max-width: 100%; background: #fff; border: 3px solid var(--pink); box-shadow: 0 8px 0 var(--pink); width: fit-content; }
+.bubble:nth-child(1) { align-self: flex-start; }
+.bubble:nth-child(2) { align-self: flex-end; background: var(--mint); border-color: #9fdcc4; box-shadow: 0 8px 0 #9fdcc4; }
+.bubble:nth-child(3) { align-self: flex-start; background: var(--lav); border-color: #cbbcf5; box-shadow: 0 8px 0 #cbbcf5; }
+.c2 .bottom { margin-top: 50px; display: flex; align-items: center; justify-content: center; gap: 30px; text-align: left; }
+.c2 .bottom p { font-size: 32px; line-height: 1.7; }
+.c2 .bottom b { color: var(--pink-d); font-family: 'Jua', 'Malgun Gothic', sans-serif; font-weight: 400; font-size: 36px; }
+
+/* 3. 약력 */
+.career { margin-top: 44px; padding: 30px 44px; text-align: left; }
+.career li { list-style: none; display: flex; gap: 20px; align-items: flex-start; font-size: 29px; line-height: 1.5; padding: 16px 0; border-bottom: 2px dashed var(--pink); }
+.career li:last-child { border-bottom: 0; }
+.career .ic { flex: none; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; background: var(--yellow); }
+.career li:nth-child(2n) .ic { background: var(--mint); }
+.career li:nth-child(3n) .ic { background: var(--lav); }
+.career b { font-family: 'Jua', 'Malgun Gothic', sans-serif; font-weight: 400; color: var(--pink-d); }
+
+/* 4. 전문분야 */
+.fields { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.field { padding: 36px 16px 32px; }
+.field .emo { font-size: 64px; }
+.field h3 { font-family: 'Jua', 'Malgun Gothic', sans-serif; font-weight: 400; font-size: 40px; margin: 12px 0 10px; color: var(--pink-d); }
+.field p { font-size: 27px; line-height: 1.55; color: var(--text-soft); word-break: keep-all; }
+.field.m { border-color: #9fdcc4; box-shadow: 0 10px 0 #9fdcc4; } .field.m h3 { color: #4fae8a; }
+.field.l { border-color: #cbbcf5; box-shadow: 0 10px 0 #cbbcf5; } .field.l h3 { color: #8f74d6; }
+.style-row { margin-top: 64px; }
+.style-row .label { font-family: 'Jua', 'Malgun Gothic', sans-serif; font-size: 32px; margin-bottom: 22px; }
+
+/* 5. 약속 */
+.promises { margin-top: 44px; display: flex; flex-direction: column; gap: 24px; }
+.promise { display: flex; align-items: center; gap: 28px; padding: 26px 36px; text-align: left; }
+.promise .num { flex: none; width: 92px; height: 92px; border-radius: 50%; background: var(--pink-d); color: #fff; font-family: 'Jua', 'Malgun Gothic', sans-serif; font-size: 44px; display: grid; place-items: center; box-shadow: 0 6px 0 #f27396; }
+.promise:nth-child(2) .num { background: #7fcfb0; box-shadow: 0 6px 0 #5fb896; }
+.promise:nth-child(3) .num { background: #b49be8; box-shadow: 0 6px 0 #9a7fd8; }
+.promise h3 { font-family: 'Jua', 'Malgun Gothic', sans-serif; font-weight: 400; font-size: 40px; margin-bottom: 6px; }
+.promise p { font-size: 26px; line-height: 1.55; color: var(--text-soft); }
+
+/* 6. 안내 */
+.c6 { padding-top: 70px; padding-bottom: 62px; }
+.c6 .info .row { padding: 13px 0; }
+.info { margin-top: 34px; padding: 18px 44px; text-align: left; }
+.info .row { display: flex; gap: 26px; align-items: center; padding: 16px 0; border-bottom: 2px dashed var(--pink); font-size: 28px; }
+.info .row:last-child { border-bottom: 0; }
+.info .k { flex: none; width: 170px; font-family: 'Jua', 'Malgun Gothic', sans-serif; font-size: 32px; color: var(--pink-d); }
+.c6 .closing { margin-top: 28px; display: flex; align-items: center; justify-content: center; gap: 26px; }
+.c6 .closing .char { width: 130px; margin: 0; flex: none; }
+.c6 .closing p { text-align: left; font-family: 'Jua', 'Malgun Gothic', sans-serif; font-size: 34px; line-height: 1.45; }
+.c6 .closing p span { color: var(--pink-d); }
+.c6 .cta { margin-top: 22px; display: inline-block; font-family: 'Jua', 'Malgun Gothic', sans-serif; font-size: 38px; color: #fff; background: var(--pink-d); padding: 22px 60px; border-radius: 999px; box-shadow: 0 8px 0 #f27396; }
+</style>
+</head>
+<body>
+
+<template id="char-tpl">
+  <svg viewBox="0 0 120 120" role="img" aria-label="애엄마 캐릭터">
+    <circle cx="60" cy="60" r="58" fill="#ffe4ec"/>
+    <circle cx="60" cy="24" r="13" fill="#9c7656"/>
+    <path d="M22 120 Q24 84 60 82 Q96 84 98 120Z" fill="#ffb3c6"/>
+    <path d="M44 86 L60 104 L76 86" fill="#fff" stroke="#7a5560" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="60" cy="56" r="27" fill="#ffe3d3" stroke="#7a5560" stroke-width="2"/>
+    <path d="M33 56 Q32 28 60 27 Q88 28 87 56 Q78 40 60 42 Q42 40 33 56Z" fill="#9c7656" stroke="#7a5560" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="50" cy="59" r="2.6" fill="#7a5560"/><circle cx="70" cy="59" r="2.6" fill="#7a5560"/>
+    <ellipse cx="44" cy="66" rx="4.5" ry="2.6" fill="#ffadc0"/><ellipse cx="76" cy="66" rx="4.5" ry="2.6" fill="#ffadc0"/>
+    <path d="M55 67 Q60 72 65 67" fill="none" stroke="#7a5560" stroke-width="2" stroke-linecap="round"/>
+    <path d="M78 30 q6 -8 12 -2 q-6 2 -12 2Z" fill="#ff8fab"/>
+  </svg>
+</template>
+
+<!-- 01 표지 -->
+<section class="card c1" id="card-1">
+  <div class="deco"><span style="left:9%;top:9%">♡</span><span class="y" style="left:86%;top:13%">☆</span><span class="m" style="left:7%;top:46%">✿</span><span style="left:89%;top:52%">♡</span><span class="l" style="left:12%;top:80%">☆</span><span class="y" style="left:84%;top:82%">✿</span></div>
+  <span class="badge">사주나루 전화타로 · 애엄마</span>
+  <div class="char"></div>
+  <h2>사람 마음이<br><em>제일 어렵잖아요</em></h2>
+  <p class="lead">그 마음, 애엄마가 누구보다 잘 알아요.</p>
+  <div class="tags"><span class="tag">#속마음</span><span class="tag m">#애정</span><span class="tag l">#재회</span></div>
+  <p class="foot">전화 · 채팅 타로 &nbsp;|&nbsp; <b>애엄마 265번</b></p>
+</section>
+
+<!-- 02 공감 -->
+<section class="card c2" id="card-2">
+  <div class="deco"><span style="left:8%;top:8%">♡</span><span class="l" style="left:88%;top:30%">☆</span><span class="m" style="left:6%;top:58%">✿</span><span class="y" style="left:88%;top:86%">☆</span></div>
+  <span class="page-no">02</span>
+  <p class="kicker">혹시 요즘 이런 생각 하세요?</p>
+  <h2>혼자 끌어안고 있던<br><em>그 고민들</em></h2>
+  <div class="bubbles">
+    <div class="bubble">“그 사람, 왜 저러는 걸까?” 🤔</div>
+    <div class="bubble">“연락은… 올까요?” 📞</div>
+    <div class="bubble">“끝난 걸까, 다시 이어질까?” 💭</div>
+  </div>
+  <div class="bottom">
+    <div class="char sm"></div>
+    <p>답답한 마음,<br><b>편하게 털어놓아 주세요.</b><br>애엄마가 같이 들여다볼게요.</p>
+  </div>
+</section>
+
+<!-- 03 약력 -->
+<section class="card c3" id="card-3">
+  <div class="deco"><span class="y" style="left:8%;top:8%">☆</span><span style="left:88%;top:12%">♡</span><span class="m" style="left:90%;top:90%">✿</span></div>
+  <span class="page-no">03</span>
+  <p class="kicker">애엄마는 이런 선생님이에요</p>
+  <h2>자격과 경험으로<br><em>마음을 읽어요</em></h2>
+  <ul class="career box">
+    <li><span class="ic">🎓</span><span><b>타로심리상담사 1급 · 색채심리상담사 1급</b><br>외 다수 자격증 보유</span></li>
+    <li><span class="ic">🔮</span><span><b>동양카드 + 서양카드</b>를 함께 보는<br>직관 타로 상담</span></li>
+    <li><span class="ic">🤝</span><span>선입견 없이 <b>공감하고 소통하는</b> 상담</span></li>
+    <li><span class="ic">💗</span><span>수많은 경험에서 나오는<br><b>현실 공감 연애상담</b></span></li>
+    <li><span class="ic">👂</span><span>말 못할 고민까지 <b>끝까지 경청</b>해요</span></li>
+  </ul>
+</section>
+
+<!-- 04 전문분야 -->
+<section class="card c4" id="card-4">
+  <div class="deco"><span class="l" style="left:8%;top:9%">☆</span><span style="left:88%;top:10%">♡</span><span class="y" style="left:7%;top:88%">✿</span><span class="m" style="left:89%;top:86%">☆</span></div>
+  <span class="page-no">04</span>
+  <p class="kicker">이런 이야기, 애엄마에게 맡겨주세요</p>
+  <h2>애엄마의<br><em>전문분야</em></h2>
+  <div class="fields">
+    <div class="field box"><div class="emo">💌</div><h3>속마음</h3><p>말하지 않은<br>진짜 마음까지</p></div>
+    <div class="field box m"><div class="emo">💞</div><h3>애정</h3><p>썸 · 연애<br>관계의 흐름</p></div>
+    <div class="field box l"><div class="emo">🌙</div><h3>재회</h3><p>끝일까?<br>다시 이어질까?</p></div>
+  </div>
+  <div class="style-row">
+    <p class="label">애엄마의 상담 스타일</p>
+    <div class="tags"><span class="tag">#공감하는</span><span class="tag m">#긍정적인</span><span class="tag l">#현실조언</span></div>
+  </div>
+</section>
+
+<!-- 05 약속 -->
+<section class="card c5" id="card-5">
+  <div class="deco"><span style="left:8%;top:8%">♡</span><span class="y" style="left:88%;top:11%">☆</span><span class="l" style="left:89%;top:90%">✿</span></div>
+  <span class="page-no">05</span>
+  <p class="kicker">상담할 때 꼭 지키는 것</p>
+  <h2>애엄마의<br><em>세 가지 약속</em></h2>
+  <div class="promises">
+    <div class="promise box"><span class="num">1</span><div><h3>선입견 없이 들어요</h3><p>어떤 이야기든 판단하지 않고<br>있는 그대로 들어드려요.</p></div></div>
+    <div class="promise box"><span class="num">2</span><div><h3>따뜻하지만 흐리지 않게</h3><p>위로만 하지 않고,<br>카드가 보여주는 흐름을 솔직하게 전해요.</p></div></div>
+    <div class="promise box"><span class="num">3</span><div><h3>현실적인 방향까지</h3><p>그래서 지금 무엇을 하면 좋을지,<br>다음 한 걸음까지 함께 정리해요.</p></div></div>
+  </div>
+</section>
+
+<!-- 06 안내 -->
+<section class="card c6" id="card-6">
+  <div class="deco"><span class="m" style="left:8%;top:8%">✿</span><span style="left:88%;top:10%">♡</span><span class="y" style="left:8%;top:88%">☆</span><span class="l" style="left:88%;top:88%">☆</span></div>
+  <span class="page-no">06</span>
+  <p class="kicker">상담 안내</p>
+  <h2>편하실 때<br><em>언제든 찾아주세요</em></h2>
+  <div class="info box">
+    <div class="row"><span class="k">⏰ 상담시간</span><span>오전 10시 ~ 오후 10시 <small style="color:var(--text-soft)">(유동적)</small></span></div>
+    <div class="row"><span class="k">📞 전화</span><span>목소리로 편하게, 바로 연결</span></div>
+    <div class="row"><span class="k">💬 채팅</span><span>말로 하기 힘들 땐 채팅도 빠르게!</span></div>
+    <div class="row"><span class="k">⭐ 단골설정</span><span>단골 설정하면 접속 알림이 와요</span></div>
+  </div>
+  <div class="closing">
+    <div class="char sm"></div>
+    <p>말 못할 고민도 괜찮아요.<br><span>애엄마가 편하게 들어드릴게요.</span></p>
+  </div>
+  <span class="cta">애엄마 265번 💕</span>
+</section>
+
+<script>
+  const tpl = document.getElementById('char-tpl');
+  document.querySelectorAll('.char').forEach(el => el.appendChild(tpl.content.cloneNode(true)));
+</script>
+</body>
+</html>
